@@ -1,0 +1,31 @@
+name: Compilar NostalgicN10
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: windows-latest
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar la carpeta del proyecto
+        run: echo "P=$(dirname "$(find . -name CMakeLists.txt -not -path './b/*' | head -1)")" >> "$GITHUB_ENV"
+      - run: cmake -S "$P" -B b -A x64
+      - run: cmake --build b --config Release --target NostalgicN10_VST3 N10App --parallel
+      - run: mkdir d && cp -r b/NostalgicN10_artefacts/Release/VST3/*.vst3 b/N10App_artefacts/Release/*.exe "$P/LEEME.txt" d/
+      - uses: actions/upload-artifact@v4
+        with: {name: NostalgicN10-suelto, path: d}
+  instalador:
+    needs: plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: NostalgicN10-suelto, path: d}
+      - run: sudo apt-get update -q && sudo apt-get install -yq nsis
+      - run: |
+          N="$(find . -name instalador.nsi | head -1)"
+          makensis -DVERSION=1.0.0 "-DORIGEN=$PWD/d" "$N"
+          mv "$(dirname "$N")"/*.exe .
+      - uses: actions/upload-artifact@v4
+        with: {name: INSTALADOR-NostalgicN10, path: "*.exe"}
