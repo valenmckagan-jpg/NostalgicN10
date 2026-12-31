@@ -1,0 +1,73 @@
+﻿NOSTALGICN10
+El sonido de un monitor de campo cercano clásico.
+Plugin VST3 y programa para Windows 10 y 11 (64 bits)
+Nostalgic Plugins - gratuito
+
+
+INSTALAR
+Cierra tu programa de audio y abre el instalador. Eso es todo.
+Para quitarlo: Configuración de Windows > Aplicaciones > NostalgicN10.
+Si en Reaper no aparece: Options > Preferences > Plug-ins > VST > Re-scan.
+Windows puede avisar que el archivo es de un editor desconocido, porque no
+tiene firma digital.
+
+
+COMO PLUGIN
+Ponlo último en el Master. Sirve para escuchar tu mezcla por el parlante, no
+para dejarlo en el archivo final: "Apagar al exportar" deja los renders offline
+intactos. Si renderizas en tiempo real, usa Original.
+
+
+CONTROLES
+Emulación / Original   Compara. Con "Igualar volumen", al mismo nivel.
+Curva                  Dos mediciones publicadas. La 2 tiene menos agudos.
+Tweeter                Papel colgado delante: baja los agudos y los peina.
+Ubicación              Sobre la consola o contra la pared hay más graves.
+Orientación            Parados o acostados: cambia el cruce cerca de 2 kHz.
+Amplificador           Válvulas: más graves, más distorsión, menos agudos.
+                       Moderno: más firme, más limpio y con más aire.
+Nivel de escucha       No sube el sonido: define cuánto se exige al parlante.
+                       Más nivel, más distorsión y menos graves.
+Distancia              A 1 metro suena la medición tal cual. Más lejos entra la
+                       sala.
+Cruce de auriculares   Cada oído escucha los dos parlantes. Solo para
+                       auriculares.
+Mezcla                 Cuánto del parlante se aplica.
+Mono                   Suma los dos canales.
+Doble clic en un número permite escribirlo; en el deslizador, vuelve al inicio.
+
+
+MEDIDORES
+Vúmetros   Muestran lo que sale. L y R son los dos canales: 0 VU equivale a -14
+           dBFS RMS. Los otros ocho muestran la energía cerca de cada
+           frecuencia, con 0 VU en -22 dBFS.
+dBFS       Barra llena: RMS. Barra tenue: peak. El número de Peak es el máximo;
+           un clic en el medidor lo reinicia.
+
+
+COMO PROGRAMA  (botón Audio)
+Lo que suena en Windows   Navegador, reproductores y otros programas. Windows
+                          tiene que salir por un cable virtual o por una salida
+                          que no uses; si no, se oye doble. En "Salida de
+                          Windows que se captura" elige esa salida, y en
+                          "Salida", tu placa.
+Entrada de la placa       Un instrumento o lo que conectes. Arranca en silencio
+                          para evitar acoples: toca "Salida en silencio".
+Las dos juntas            Con un volumen para cada una.
+Corregir latencia         Busca el menor buffer estable. Con un cable entre una
+                          salida y la entrada elegida, mide la demora real.
+Si Windows y el programa usan la misma salida, se silencia para no realimentar.
+Los programas que toman la placa en modo exclusivo o por ASIO no se capturan.
+
+
+DETALLES
+Las curvas y la distorsión se leyeron de gráficos publicados: 0 dB en 500 Hz.
+El papel, la ubicación, la orientación, el amplificador y la distancia son
+aproximaciones, no mediciones.
+El plugin no agrega demora.
+
+
+El parlante es un diseño propio: no representa productos de ninguna marca.
+Hecho con JUCE (juce.com). VST y ASIO son marcas de Steinberg Media
+Technologies GmbH.
+Tipografías Geist y Michroma, licencia SIL Open Font License 1.1.
